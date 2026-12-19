@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="OCZ25jbs-WLmSTgrC28w8GMY15TGMMajB1WOaqCBl8c" />
+  <meta name="description" content="Withdraw PayPal, Payoneer & Wise funds to your bank account in South Africa, Zimbabwe, Nigeria, Kenya & across Africa in less than 1 hour using the daily FNB rate." />
+  <meta name="keywords" content="withdraw PayPal South Africa, PayPal to FNB, PayPal agent South Africa, PayPal to EcoCash Zimbabwe, Payoneer withdrawal Africa, Wise payout South Africa" />
+  <title>Pesa Vault — PayPal, Payoneer & Wise Payouts in &lt; 1 Hour</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#f0f4f8',
+              100: '#d9e2ec',
+              600: '#243b53',
+              700: '#102a43',
+              800: '#0b1d30',
+              900: '#06121f',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-active {
+      background-color: #ffffff;
+      color: #0b1d30;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom subtle scrollbar for tables on mobile */
+    .custom-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification Banner (No alert/confirm) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-navy-900 text-white px-4 py-3 shadow-xl border border-navy-600 flex items-center gap-3 transition-all duration-300">
+    <span id="toast-icon" class="text-emerald-400 text-lg">✓</span>
+    <span id="toast-message" class="text-sm font-medium">Action completed</span>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-navy-900 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5 text-navy-900" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="font-bold text-base sm:text-lg tracking-tight">Pesa<span class="text-emerald-400">Vault</span></span>
+          <p class="hidden sm:block text-[11px] text-slate-300 -mt-0.5">PayPal • Payoneer • Wise • &lt; 1 Hour Payouts</p>
+        </div>
+      </div>
+
+      <!-- View Switcher -->
+      <nav class="flex items-center bg-navy-800 p-1 rounded-xl border border-navy-600">
+        <button
+          id="nav-client"
+          onclick="switchView('client')"
+          class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all tab-active"
+        >
+          Client Portal
+        </button>
+        <button
+          id="nav-admin"
+          onclick="switchView('admin')"
+          class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all flex items-center gap-1.5"
+        >
+          Agent Admin
+          <span id="admin-pending-badge" class="hidden px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-amber-400 text-navy-900">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== CLIENT PORTAL VIEW ==================== -->
+    <section id="view-client" class="fade-in space-y-8">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white p-6 sm:p-10 shadow-lg">
+        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 max-w-3xl">
+          <!-- Live Rate & Speed Guarantee Badges -->
+          <div class="flex flex-wrap items-center gap-2.5 mb-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              ⚡ Payouts in Less Than 1 Hour
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-slate-100 text-xs font-semibold">
+              Daily FNB Rate: <strong id="hero-withdraw-rate">R17.55</strong> / $1
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-slate-200 text-xs font-medium">
+              Fee: <strong id="hero-fee-badge">10%</strong> Flat
+            </span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+            Fast PayPal, Payoneer & Wise Withdrawals Across Africa
+          </h1>
+          <p class="mt-3 text-slate-300 text-sm sm:text-base max-w-2xl">
+            Get your money in <strong class="text-emerald-300">less than 1 hour</strong> using the daily FNB forex rate. We pay out across South Africa, Zimbabwe, Nigeria, Kenya, Botswana, Ghana, Zambia, and more—plus international monthly subscriptions.
+          </p>
+
+          <!-- Trust Mini-Stats -->
+          <div class="mt-6 flex flex-wrap gap-4 sm:gap-6 text-xs sm:text-sm text-slate-200">
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">⚡</span>
+              &lt; 1 Hour Turnaround
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">✓</span>
+              Daily FNB Forex Rate
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">✓</span>
+              Pan-African Payouts
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Works (3 Quick Steps) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-start gap-3 shadow-sm">
+          <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 font-extrabold text-sm flex items-center justify-center shrink-0">1</div>
+          <div>
+            <h3 class="font-bold text-navy-900 text-sm">Calculate & Request</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Choose PayPal, Payoneer, Wise, or Subscription using today's FNB rate.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-start gap-3 shadow-sm">
+          <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 font-extrabold text-sm flex items-center justify-center shrink-0">2</div>
+          <div>
+            <h3 class="font-bold text-navy-900 text-sm">Send & Confirm</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Share your proof on WhatsApp. We verify your transfer immediately.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-start gap-3 shadow-sm">
+          <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 font-extrabold text-sm flex items-center justify-center shrink-0">3</div>
+          <div>
+            <h3 class="font-bold text-navy-900 text-sm">Paid in &lt; 1 Hour</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Receive funds straight to your bank, EcoCash, Mukuru, or Mobile Money.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calculator & Submit Request Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Live Exchange & Fee Calculator -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-bold text-navy-900">Live Fee Calculator</h2>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Daily FNB Rate</span>
+          </div>
+
+          <!-- Platform / Service Dropdown -->
+          <div class="mb-4">
+            <label for="calc-platform" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+              Select Platform / Service
+            </label>
+            <select
+              id="calc-platform"
+              onchange="setPlatform(this.value)"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-navy-900 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
+            >
+              <option value="paypal">PayPal Withdrawal (USD → ZAR)</option>
+              <option value="payoneer">Payoneer Withdrawal (USD → ZAR)</option>
+              <option value="wise">Wise Withdrawal (USD → ZAR)</option>
+              <option value="subscription">Subscription Payment (Pay Online)</option>
+            </select>
+          </div>
+
+          <!-- USD Input -->
+          <div class="mb-5">
+            <label for="calc-usd" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+              Amount in USD ($)
+            </label>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-lg">$</span>
+              <input
+                id="calc-usd"
+                type="number"
+                min="1"
+                step="0.01"
+                value="100"
+                oninput="updateCalculator()"
+                class="w-full pl-9 pr-16 py-3 rounded-xl border border-slate-300 bg-slate-50 text-navy-900 font-bold text-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
+              />
+              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-500 bg-slate-200/70 px-2 py-1 rounded-md">USD</span>
+            </div>
+            <!-- Quick Preset Pills -->
+            <div class="flex flex-wrap gap-2 mt-2.5">
+              <button onclick="setQuickAmount(20)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition">$20</button>
+              <button onclick="setQuickAmount(50)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition">$50</button>
+              <button onclick="setQuickAmount(100)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition">$100</button>
+              <button onclick="setQuickAmount(250)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition">$250</button>
+              <button onclick="setQuickAmount(500)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition">$500</button>
+            </div>
+          </div>
+
+          <!-- Breakdown Summary -->
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2.5 text-sm">
+            <div class="flex justify-between text-slate-600">
+              <span>Daily FNB Rate</span>
+              <span id="calc-rate-display" class="font-semibold text-navy-900">1 USD = R17.55</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span>Base ZAR Value</span>
+              <span id="calc-base-zar" class="font-semibold text-navy-900">R1,755.00</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span id="calc-fee-label">Service Fee (10%)</span>
+              <span id="calc-fee-zar" class="font-semibold text-amber-600">-R175.50</span>
+            </div>
+            <div class="pt-3 border-t border-slate-200 flex items-baseline justify-between">
+              <span id="calc-final-label" class="font-bold text-navy-900">Net Payout (ZAR)</span>
+              <span id="calc-final-zar" class="text-2xl font-extrabold text-emerald-600">R1,579.50</span>
+            </div>
+          </div>
+          <p class="mt-3 text-[11px] text-slate-500 leading-relaxed">
+            All transactions use the daily FNB USD/ZAR forex rate. Payouts are processed in <strong>less than 1 hour</strong> after verification.
+          </p>
+        </div>
+
+        <!-- Submit Request Form -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <div class="mb-5">
+            <h2 class="text-lg font-bold text-navy-900">Submit Transaction Request</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Complete the details below to reserve your rate and track your order live.
+            </p>
+          </div>
+
+          <form id="request-form" onsubmit="handleRequestSubmit(event)" class="space-y-4">
+            <!-- Read-only Synced Summary -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-navy-50 border border-navy-100">
+              <div>
+                <span class="block text-[11px] font-semibold text-slate-500 uppercase">Platform / Service</span>
+                <span id="form-service-display" class="text-sm font-bold text-navy-900">PayPal Withdrawal</span>
+              </div>
+              <div>
+                <span class="block text-[11px] font-semibold text-slate-500 uppercase">Amount & Quote</span>
+                <span id="form-amount-display" class="text-sm font-bold text-emerald-700">$100.00 → R1,579.50</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="req-name" class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+                <input
+                  id="req-name"
+                  type="text"
+                  required
+                  placeholder="e.g., Thabo Mokoena"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                />
+              </div>
+              <div>
+                <label for="req-whatsapp" class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp Number *</label>
+                <input
+                  id="req-whatsapp"
+                  type="tel"
+                  required
+                  placeholder="e.g., +27 72 123 4567"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                />
+              </div>
+            </div>
+
+            <!-- Pan-African Country & Dynamic Payout Method -->
+            <div id="country-method-row" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="req-country" class="block text-xs font-semibold text-slate-700 mb-1">Destination Country *</label>
+                <select
+                  id="req-country"
+                  onchange="updatePayoutMethods()"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                >
+                  <option value="South Africa">South Africa 🇿🇦</option>
+                  <option value="Zimbabwe">Zimbabwe 🇿🇼</option>
+                  <option value="Nigeria">Nigeria 🇳🇬</option>
+                  <option value="Kenya">Kenya 🇰🇪</option>
+                  <option value="Botswana">Botswana 🇧🇼</option>
+                  <option value="Ghana">Ghana 🇬🇭</option>
+                  <option value="Zambia">Zambia 🇿🇲</option>
+                  <option value="Other Africa">Other Africa 🌍</option>
+                </select>
+              </div>
+              <div>
+                <label id="req-provider-label" for="req-method-select" class="block text-xs font-semibold text-slate-700 mb-1">Payout Method *</label>
+                <select
+                  id="req-method-select"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                >
+                  <!-- Populated dynamically based on country -->
+                </select>
+                <input
+                  id="req-sub-input"
+                  type="text"
+                  placeholder="e.g., ChatGPT Plus, Canva, Hosting"
+                  class="hidden w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label id="req-ref-label" for="req-ref" class="block text-xs font-semibold text-slate-700 mb-1">Account Number / Mobile Money / Reference *</label>
+              <input
+                id="req-ref"
+                type="text"
+                required
+                placeholder="e.g., Bank Acc #, EcoCash #, or PayPal email"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
+            >
+              <span>Submit Request — Payout in &lt; 1 Hour</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+          </form>
+
+          <!-- Confirmation Card (shown after submission) -->
+          <div id="confirmation-box" class="hidden mt-5 p-4 sm:p-5 rounded-xl bg-emerald-50 border border-emerald-200 fade-in">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 font-bold">✓</div>
+              <div class="flex-1">
+                <h3 class="font-bold text-emerald-900 text-sm sm:text-base">Request Submitted Successfully!</h3>
+                <p id="confirmation-text" class="text-xs sm:text-sm text-emerald-800 mt-1">
+                  Your order has been added to the tracker and agent queue.
+                </p>
+                <div class="mt-3 flex flex-wrap gap-2.5">
+                  <a
+                    id="whatsapp-cta-link"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold text-xs sm:text-sm shadow-sm transition"
+                  >
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .08 5.38.08 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.94 11.94 0 0 0 5.85 1.5h.01c6.6 0 11.98-5.38 11.98-11.98 0-3.2-1.25-6.21-3.53-8.41ZM12.06 21.8h-.01a9.86 9.86 0 0 1-5.02-1.37l-.36-.21-3.68.97.98-3.59-.23-.37a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.89 9.89Z"/>
+                    </svg>
+                    Send on WhatsApp
+                  </a>
+                  <button
+                    onclick="document.getElementById('confirmation-box').classList.add('hidden')"
+                    class="px-3 py-2 rounded-lg bg-white border border-emerald-200 text-emerald-800 font-medium text-xs sm:text-sm hover:bg-emerald-100/50 transition"
+                  >
+                    Dismiss
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Client Transaction Tracker -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <h2 class="text-lg font-bold text-navy-900">Live Transaction Tracker</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Track submitted requests from Pending to Verified and Paid Out.</p>
+          </div>
+          <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-full self-start sm:self-auto">
+            <span id="tracker-count">0</span> Recent Requests
+          </span>
+        </div>
+
+        <div id="client-tracker-list" class="space-y-4">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Basic Q&A / FAQ Section -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="mb-4">
+          <h2 class="text-lg font-bold text-navy-900">Frequently Asked Questions (Q&amp;A)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Quick answers about rates, fees, payout times, and supported countries.</p>
+        </div>
+        <div class="space-y-2.5" id="faq-accordion">
+          <details class="group rounded-xl border border-slate-200 bg-slate-50/60 p-4 open:bg-white transition">
+            <summary class="flex cursor-pointer items-center justify-between font-semibold text-sm text-navy-900 list-none">
+              <span>How fast do I get my money?</span>
+              <span class="text-emerald-600 font-bold group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Payouts are completed in <strong>less than 1 hour</strong> after we verify your PayPal, Payoneer, or Wise transfer on WhatsApp.
+            </p>
+          </details>
+
+          <details class="group rounded-xl border border-slate-200 bg-slate-50/60 p-4 open:bg-white transition">
+            <summary class="flex cursor-pointer items-center justify-between font-semibold text-sm text-navy-900 list-none">
+              <span>What exchange rate and fee do you charge?</span>
+              <span class="text-emerald-600 font-bold group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              We use the <strong>daily FNB USD/ZAR forex rate</strong> and charge a flat <strong>10% service fee</strong>. Use the live calculator above to see your exact payout before sending.
+            </p>
+          </details>
+
+          <details class="group rounded-xl border border-slate-200 bg-slate-50/60 p-4 open:bg-white transition">
+            <summary class="flex cursor-pointer items-center justify-between font-semibold text-sm text-navy-900 list-none">
+              <span>Which platforms and countries do you support?</span>
+              <span class="text-emerald-600 font-bold group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              We handle <strong>PayPal, Payoneer, and Wise withdrawals</strong> plus monthly online subscriptions. We pay out across Africa including <strong>South Africa, Zimbabwe, Nigeria, Kenya, Botswana, Ghana, Zambia</strong>, and more.
+            </p>
+          </details>
+
+          <details class="group rounded-xl border border-slate-200 bg-slate-50/60 p-4 open:bg-white transition">
+            <summary class="flex cursor-pointer items-center justify-between font-semibold text-sm text-navy-900 list-none">
+              <span>Where do I send my PayPal / Payoneer / Wise funds?</span>
+              <span class="text-emerald-600 font-bold group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              For security, we never post our account emails publicly. Submit your request above and click <strong>Send on WhatsApp</strong>—our agent will reply immediately with the exact transfer details.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== AGENT ADMIN VIEW ==================== -->
+    <section id="view-admin" class="hidden fade-in space-y-6">
+
+      <!-- Admin Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 class="text-2xl font-extrabold text-navy-900 tracking-tight">Agent Admin Dashboard</h1>
+          <p class="text-sm text-slate-500">Manage live exchange rates, review client orders, and issue WhatsApp receipts.</p>
+        </div>
+        <button
+          onclick="resetDemoData()"
+          class="self-start sm:self-auto px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition"
+        >
+          Reset Demo Data
+        </button>
+      </div>
+
+      <!-- Summary Metrics -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Pending USD</span>
+            <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold">$</span>
+          </div>
+          <p id="metric-pending-usd" class="text-2xl sm:text-3xl font-extrabold text-navy-900">$0.00</p>
+          <p class="text-xs text-slate-500 mt-1">Across Pending & Verified orders</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total ZAR Payouts Needed</span>
+            <span class="w-8 h-8 rounded-lg bg-navy-50 text-navy-700 flex items-center justify-center font-bold">R</span>
+          </div>
+          <p id="metric-payout-zar" class="text-2xl sm:text-3xl font-extrabold text-navy-900">R0.00</p>
+          <p class="text-xs text-slate-500 mt-1">Pending withdrawal liquidity needed</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Completed Orders</span>
+            <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">✓</span>
+          </div>
+          <p id="metric-completed-count" class="text-2xl sm:text-3xl font-extrabold text-emerald-600">0</p>
+          <p class="text-xs text-slate-500 mt-1">Orders marked as Paid Out</p>
+        </div>
+      </div>
+
+      <!-- Rate Manager -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-navy-900">Live Rate & Fee Manager</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Any updates here instantly recalculate the Client Portal calculator.</p>
+          </div>
+          <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full self-start sm:self-auto">
+            Synced Live
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label for="admin-withdraw-rate" class="block text-xs font-semibold text-slate-700 mb-1">Daily FNB Buy Rate (R/$1)</label>
+            <input
+              id="admin-withdraw-rate"
+              type="number"
+              step="0.05"
+              oninput="updateRatesFromAdmin()"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+          </div>
+          <div>
+            <label for="admin-sub-rate" class="block text-xs font-semibold text-slate-700 mb-1">Subscription Rate (R/$1)</label>
+            <input
+              id="admin-sub-rate"
+              type="number"
+              step="0.05"
+              oninput="updateRatesFromAdmin()"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+          </div>
+          <div>
+            <label for="admin-fee-pct" class="block text-xs font-semibold text-slate-700 mb-1">Service Fee (%)</label>
+            <input
+              id="admin-fee-pct"
+              type="number"
+              step="0.5"
+              min="0"
+              oninput="updateRatesFromAdmin()"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+          </div>
+          <div>
+            <label for="admin-flat-fee" class="block text-xs font-semibold text-slate-700 mb-1">Flat Fee (ZAR, optional)</label>
+            <input
+              id="admin-flat-fee"
+              type="number"
+              step="1"
+              min="0"
+              oninput="updateRatesFromAdmin()"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Queue Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-5 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-navy-900">Order Queue</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Click status buttons to advance orders or copy a formatted WhatsApp receipt.</p>
+          </div>
+          <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-full self-start sm:self-auto">
+            <span id="admin-total-orders">0</span> Total Orders
+          </span>
+        </div>
+
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-left border-collapse min-w-[760px]">
+            <thead>
+              <tr class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                <th class="py-3.5 px-5">Order & Client</th>
+                <th class="py-3.5 px-4">Service</th>
+                <th class="py-3.5 px-4">USD / Final ZAR</th>
+                <th class="py-3.5 px-4">Bank / Reference</th>
+                <th class="py-3.5 px-4">Status</th>
+                <th class="py-3.5 px-5 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-order-tbody" class="divide-y divide-slate-100 text-sm">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>© 2026 Pesa Vault — Fast PayPal, Payoneer & Wise Payouts in &lt; 1 Hour</p>
+      <p>Data stored locally in your browser via <code class="bg-slate-100 px-1.5 py-0.5 rounded">localStorage</code></p>
+    </div>
+  </footer>
+
+  <!-- ==================== 24/7 QUICK ASSISTANT CHATBOT ==================== -->
+  <div id="chatbot-wrapper" class="fixed bottom-5 left-5 z-50 flex flex-col items-start">
+    <!-- Chat Window -->
+    <div id="chatbot-window" class="hidden mb-3 w-[320px] sm:w-[350px] max-h-[460px] bg-white rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden fade-in">
+      <!-- Chat Header -->
+      <div class="bg-navy-900 text-white px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-emerald-500 text-navy-900 flex items-center justify-center font-bold text-sm">🤖</div>
+          <div>
+            <p class="text-sm font-bold leading-tight">Pesa Vault Bot</p>
+            <p class="text-[11px] text-emerald-300 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Instant Auto-Reply 24/7
+            </p>
+          </div>
+        </div>
+        <button onclick="toggleChatbot()" class="text-slate-300 hover:text-white text-lg leading-none px-1" aria-label="Close chat">×</button>
+      </div>
+
+      <!-- Messages Area -->
+      <div id="chatbot-messages" class="flex-1 p-3.5 space-y-2.5 overflow-y-auto bg-slate-50 text-xs sm:text-sm max-h-[260px]">
+        <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-slate-700 shadow-sm">
+          Hi there! 👋 I'm the Pesa Vault instant assistant. Pick a quick question below or type your message while our agent is away:
+        </div>
+      </div>
+
+      <!-- Quick Reply Buttons -->
+      <div class="px-3 py-2 bg-white border-t border-slate-100 flex flex-wrap gap-1.5">
+        <button onclick="sendBotQuick('Today\'s rate?')" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">Rate &amp; Fee</button>
+        <button onclick="sendBotQuick('How fast is payout?')" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Payout Time</button>
+        <button onclick="sendBotQuick('Which countries?')" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Countries</button>
+        <button onclick="sendBotQuick('How do I send funds?')" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition">How to Send</button>
+      </div>
+
+      <!-- Chat Input -->
+      <form onsubmit="handleChatSubmit(event)" class="p-2.5 bg-white border-t border-slate-200 flex items-center gap-2">
+        <input
+          id="chatbot-input"
+          type="text"
+          placeholder="Ask about PayPal, fees, speed..."
+          class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+        />
+        <button type="submit" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+          Send
+        </button>
+      </form>
+    </div>
+
+    <!-- Floating Toggle Button -->
+    <button
+      onclick="toggleChatbot()"
+      class="flex items-center gap-2 px-4 py-3 rounded-full bg-navy-900 hover:bg-navy-800 text-white font-semibold text-xs sm:text-sm shadow-xl border border-navy-600 transition"
+    >
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span>Quick Help Bot</span>
+    </button>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    const STORAGE_KEY_RATES = 'pesa_vault_rates_v1';
+    const STORAGE_KEY_ORDERS = 'pesa_vault_orders_v1';
+
+    // Default Configuration: Daily FNB buy rate + 10% flat service fee
+    const DEFAULT_RATES = {
+      withdrawRate: 17.55,
+      subscriptionRate: 18.25,
+      feePercent: 10.0,
+      flatFeeZar: 0.00
+    };
+
+    // Dynamic Payout Methods per Country
+    const PAYOUT_METHODS = {
+      'South Africa': ['FNB EFT', 'Capitec Bank', 'Standard Bank', 'Nedbank', 'Absa', 'Instant Money / CashSend'],
+      'Zimbabwe': ['EcoCash', 'Mukuru', 'USD Cash Pickup', 'InnBucks', 'Local Bank Transfer'],
+      'Nigeria': ['Nigerian Bank Transfer', 'Opay / PalmPay', 'Domiciliary USD Account'],
+      'Kenya': ['M-Pesa', 'Kenya Bank Transfer', 'Airtel Money'],
+      'Botswana': ['Botswana Bank EFT', 'Orange Money', 'MyZaka'],
+      'Ghana': ['MTN Mobile Money', 'Vodafone Cash', 'Ghana Bank Transfer'],
+      'Zambia': ['MTN / Airtel Money', 'Zambia Bank Transfer'],
+      'Other Africa': ['Local Bank Transfer', 'Mobile Money', 'Mukuru / Cash Pickup']
+    };
+
+    // Platform Display Labels
+    const PLATFORM_LABELS = {
+      paypal: 'PayPal Withdrawal',
+      payoneer: 'Payoneer Withdrawal',
+      wise: 'Wise Withdrawal',
+      subscription: 'Subscription Payment'
+    };
+
+    // Pre-loaded realistic Pan-African sample transactions
+    const DEFAULT_ORDERS = [
+      {
+        id: 'PV-1042',
+        clientName: 'Lerato Khumalo',
+        whatsapp: '+27 82 419 8832',
+        platform: 'paypal',
+        serviceType: 'withdraw',
+        usdAmount: 250.00,
+        rateUsed: 17.55,
+        feeZar: 438.75,
+        finalZar: 3948.75,
+        country: 'South Africa',
+        provider: 'FNB EFT',
+        reference: 'Acc: 6281094412',
+        status: 'Pending',
+        createdAt: '17 Dec, 13:10'
+      },
+      {
+        id: 'PV-1041',
+        clientName: 'Tendai Moyo',
+        whatsapp: '+263 77 553 2019',
+        platform: 'payoneer',
+        serviceType: 'withdraw',
+        usdAmount: 180.00,
+        rateUsed: 17.55,
+        feeZar: 315.90,
+        finalZar: 2843.10,
+        country: 'Zimbabwe',
+        provider: 'EcoCash',
+        reference: 'EcoCash: +263 77 553 2019',
+        status: 'Verified',
+        createdAt: '17 Dec, 12:48'
+      },
+      {
+        id: 'PV-1040',
+        clientName: 'Chinedu Okafor',
+        whatsapp: '+234 803 771 4402',
+        platform: 'wise',
+        serviceType: 'withdraw',
+        usdAmount: 150.00,
+        rateUsed: 17.55,
+        feeZar: 263.25,
+        finalZar: 2369.25,
+        country: 'Nigeria',
+        provider: 'Nigerian Bank Transfer',
+        reference: 'GTBank: 0123456789',
+        status: 'Paid Out',
+        createdAt: '17 Dec, 11:20'
+      },
+      {
+        id: 'PV-1039',
+        clientName: 'Sipho Ndlovu',
+        whatsapp: '+27 71 902 1184',
+        platform: 'subscription',
+        serviceType: 'subscription',
+        usdAmount: 20.00,
+        rateUsed: 18.25,
+        feeZar: 36.50,
+        finalZar: 401.50,
+        country: 'South Africa',
+        provider: 'ChatGPT Plus',
+        reference: 'sipho.n@email.co.za',
+        status: 'Paid Out',
+        createdAt: '16 Dec, 15:05'
+      }
+    ];
+
+    // App State
+    let rates = loadRates();
+    let orders = loadOrders();
+    let activePlatform = 'paypal';
+    let activeServiceType = 'withdraw';
+
+    // Helpers for localStorage
+    function loadRates() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_RATES);
+        return saved ? JSON.parse(saved) : { ...DEFAULT_RATES };
+      } catch (e) {
+        return { ...DEFAULT_RATES };
+      }
+    }
+
+    function saveRates() {
+      try {
+        localStorage.setItem(STORAGE_KEY_RATES, JSON.stringify(rates));
+      } catch (e) {
+        console.warn('Could not save rates to localStorage');
+      }
+    }
+
+    function loadOrders() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_ORDERS);
+        return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_ORDERS));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_ORDERS));
+      }
+    }
+
+    function saveOrders() {
+      try {
+        localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(orders));
+      } catch (e) {
+        console.warn('Could not save orders to localStorage');
+      }
+    }
+
+    // Format Currency Helpers
+    function formatZAR(num) {
+      return 'R' + Number(num || 0).toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatUSD(num) {
+      return '$' + Number(num || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    // Toast notification (replaces alert)
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+
+    // Switch Top-Level Views
+    function switchView(view) {
+      const clientView = document.getElementById('view-client');
+      const adminView = document.getElementById('view-admin');
+      const navClient = document.getElementById('nav-client');
+      const navAdmin = document.getElementById('nav-admin');
+
+      if (view === 'client') {
+        clientView.classList.remove('hidden');
+        adminView.classList.add('hidden');
+        navClient.classList.add('tab-active');
+        navClient.classList.remove('text-slate-300');
+        navAdmin.classList.remove('tab-active');
+        navAdmin.classList.add('text-slate-300');
+      } else {
+        clientView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        navAdmin.classList.add('tab-active');
+        navAdmin.classList.remove('text-slate-300');
+        navClient.classList.remove('tab-active');
+        navClient.classList.add('text-slate-300');
+        renderAdminView();
+      }
+    }
+
+    // Platform & Country Logic
+    function setPlatform(platform) {
+      activePlatform = platform;
+      activeServiceType = platform === 'subscription' ? 'subscription' : 'withdraw';
+
+      const countrySelect = document.getElementById('req-country');
+      const providerLabel = document.getElementById('req-provider-label');
+      const methodSelect = document.getElementById('req-method-select');
+      const subInput = document.getElementById('req-sub-input');
+      const refLabel = document.getElementById('req-ref-label');
+      const refInput = document.getElementById('req-ref');
+
+      if (activeServiceType === 'withdraw') {
+        countrySelect.disabled = false;
+        providerLabel.textContent = 'Payout Method *';
+        methodSelect.classList.remove('hidden');
+        subInput.classList.add('hidden');
+        subInput.required = false;
+        refLabel.textContent = 'Account Number / Mobile Money / Reference *';
+        refInput.placeholder = 'e.g., Bank Acc #, EcoCash #, or PayPal email';
+        updatePayoutMethods();
+      } else {
+        countrySelect.disabled = true;
+        providerLabel.textContent = 'Subscription Name *';
+        methodSelect.classList.add('hidden');
+        subInput.classList.remove('hidden');
+        subInput.required = true;
+        refLabel.textContent = 'Account Email / Invoice Ref *';
+        refInput.placeholder = 'e.g., you@domain.com';
+      }
+
+      updateCalculator();
+    }
+
+    function updatePayoutMethods() {
+      const country = document.getElementById('req-country').value;
+      const methodSelect = document.getElementById('req-method-select');
+      const methods = PAYOUT_METHODS[country] || PAYOUT_METHODS['Other Africa'];
+      methodSelect.innerHTML = methods.map(m => `<option value="${m}">${m}</option>`).join('');
+    }
+
+    function setQuickAmount(amount) {
+      document.getElementById('calc-usd').value = amount;
+      updateCalculator();
+    }
+
+    function calculateQuote(usdAmount, serviceType) {
+      const rate = serviceType === 'withdraw' ? rates.withdrawRate : rates.subscriptionRate;
+      const baseZar = usdAmount * rate;
+      const feeZar = (baseZar * (rates.feePercent / 100)) + rates.flatFeeZar;
+      const finalZar = serviceType === 'withdraw'
+        ? Math.max(0, baseZar - feeZar)
+        : baseZar + feeZar;
+
+      return { rate, baseZar, feeZar, finalZar };
+    }
+
+    function updateCalculator() {
+      const usdInput = parseFloat(document.getElementById('calc-usd').value) || 0;
+      const { rate, baseZar, feeZar, finalZar } = calculateQuote(usdInput, activeServiceType);
+
+      document.getElementById('hero-withdraw-rate').textContent = 'R' + rates.withdrawRate.toFixed(2);
+      document.getElementById('hero-fee-badge').textContent = rates.feePercent + '%';
+
+      document.getElementById('calc-rate-display').textContent = `1 USD = R${rate.toFixed(2)}`;
+      document.getElementById('calc-base-zar').textContent = formatZAR(baseZar);
+
+      const feeText = rates.flatFeeZar > 0
+        ? `Service Fee (${rates.feePercent}% + R${rates.flatFeeZar.toFixed(2)})`
+        : `Service Fee (${rates.feePercent}%)`;
+      document.getElementById('calc-fee-label').textContent = feeText;
+
+      if (activeServiceType === 'withdraw') {
+        document.getElementById('calc-fee-zar').textContent = '-' + formatZAR(feeZar);
+        document.getElementById('calc-final-label').textContent = 'Net Payout (ZAR)';
+      } else {
+        document.getElementById('calc-fee-zar').textContent = '+' + formatZAR(feeZar);
+        document.getElementById('calc-final-label').textContent = 'Total Due (ZAR)';
+      }
+
+      document.getElementById('form-service-display').textContent = PLATFORM_LABELS[activePlatform];
+      document.getElementById('calc-final-zar').textContent = formatZAR(finalZar);
+      document.getElementById('form-amount-display').textContent = `${formatUSD(usdInput)} → ${formatZAR(finalZar)}`;
+    }
+
+    // Handle Client Form Submission
+    function handleRequestSubmit(e) {
+      e.preventDefault();
+      const usdAmount = parseFloat(document.getElementById('calc-usd').value) || 0;
+      if (usdAmount <= 0) {
+        showToast('Please enter a valid USD amount.');
+        return;
+      }
+
+      const clientName = document.getElementById('req-name').value.trim();
+      const whatsapp = document.getElementById('req-whatsapp').value.trim();
+      const country = activeServiceType === 'withdraw'
+        ? document.getElementById('req-country').value
+        : 'Global / Online';
+      const provider = activeServiceType === 'withdraw'
+        ? document.getElementById('req-method-select').value
+        : document.getElementById('req-sub-input').value.trim();
+      const reference = document.getElementById('req-ref').value.trim();
+
+      const { rate, feeZar, finalZar } = calculateQuote(usdAmount, activeServiceType);
+
+      const nextNum = 1043 + orders.length;
+      const now = new Date();
+      const timeStr = now.toLocaleDateString('en-ZA', { day: '2-digit', month: 'short' }) + ', ' +
+                      now.toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit', hour12: false });
+
+      const newOrder = {
+        id: `PV-${nextNum}`,
+        clientName,
+        whatsapp,
+        platform: activePlatform,
+        serviceType: activeServiceType,
+        usdAmount,
+        rateUsed: rate,
+        feeZar,
+        finalZar,
+        country,
+        provider,
+        reference,
+        status: 'Pending',
+        createdAt: timeStr
+      };
+
+      orders.unshift(newOrder);
+      saveOrders();
+      renderClientTracker();
+      renderAdminView();
+
+      // Build WhatsApp click-to-chat message
+      const waMessage = encodeURIComponent(
+        `Hi Pesa Vault! I just submitted request *${newOrder.id}*:\n` +
+        `• Service: ${PLATFORM_LABELS[activePlatform]}\n` +
+        `• Amount: ${formatUSD(usdAmount)} @ FNB R${rate.toFixed(2)}\n` +
+        `• Fee (${rates.feePercent}%): ${formatZAR(feeZar)}\n` +
+        `• Quoted Total: ${formatZAR(finalZar)}\n` +
+        `• Country: ${country}\n` +
+        `• Method: ${provider}\n` +
+        `• Ref: ${reference}\n` +
+        `⚡ Expecting payout in less than 1 hour. Please send next steps!`
+      );
+
+      document.getElementById('confirmation-text').innerHTML =
+        `Order <strong>${newOrder.id}</strong> (${formatUSD(usdAmount)} → <strong>${formatZAR(finalZar)}</strong>) is live! Payouts complete in <strong>less than 1 hour</strong> after verification.`;
+      document.getElementById('whatsapp-cta-link').href = `https://wa.me/27678701477?text=${waMessage}`;
+      document.getElementById('confirmation-box').classList.remove('hidden');
+
+      document.getElementById('request-form').reset();
+      document.getElementById('calc-platform').value = activePlatform;
+      updatePayoutMethods();
+      updateCalculator();
+      showToast(`Order ${newOrder.id} submitted!`);
+    }
+
+    // Status Badge Styling Helper
+    function getStatusBadge(status) {
+      if (status === 'Pending') {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Pending
+        </span>`;
+      }
+      if (status === 'Verified') {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Verified
+        </span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Paid Out
+      </span>`;
+    }
+
+    // Render Client Transaction Tracker
+    function renderClientTracker() {
+      const container = document.getElementById('client-tracker-list');
+      document.getElementById('tracker-count').textContent = orders.length;
+
+      if (orders.length === 0) {
+        container.innerHTML = `<p class="text-sm text-slate-500 text-center py-6">No transactions yet. Submit your first request above.</p>`;
+        return;
+      }
+
+      container.innerHTML = orders.map(order => {
+        const step = order.status === 'Pending' ? 1 : order.status === 'Verified' ? 2 : 3;
+        const barWidth = step === 1 ? '33%' : step === 2 ? '66%' : '100%';
+        const barColor = step === 3 ? 'bg-emerald-500' : step === 2 ? 'bg-blue-500' : 'bg-amber-400';
+
+        return `
+          <div class="p-4 rounded-xl border border-slate-200 hover:border-slate-300 bg-slate-50/50 transition">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="font-bold text-navy-900 text-sm">${order.id}</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-md ${order.serviceType === 'withdraw' ? 'bg-navy-100 text-navy-800' : 'bg-purple-100 text-purple-800'}">
+                  ${PLATFORM_LABELS[order.platform] || 'Withdrawal'}
+                </span>
+                <span class="text-xs text-slate-500">${order.clientName} • ${order.country} (${order.provider})</span>
+              </div>
+              <div class="flex items-center gap-3 self-start sm:self-auto">
+                <span class="text-sm font-bold text-navy-900">${formatUSD(order.usdAmount)} → <span class="text-emerald-700">${formatZAR(order.finalZar)}</span></span>
+                ${getStatusBadge(order.status)}
+              </div>
+            </div>
+
+            <!-- Visual Progress Bar -->
+            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${barWidth}"></div>
+            </div>
+            <div class="flex justify-between text-[11px] text-slate-500 mt-1.5 font-medium">
+              <span class="${step >= 1 ? 'text-navy-900 font-semibold' : ''}">1. Pending</span>
+              <span class="${step >= 2 ? 'text-navy-900 font-semibold' : ''}">2. Verified</span>
+              <span class="${step >= 3 ? 'text-emerald-700 font-semibold' : ''}">3. Paid Out</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updatePendingBadge();
+    }
+
+    // Update Admin Pending Badge on Navbar
+    function updatePendingBadge() {
+      const pendingCount = orders.filter(o => o.status !== 'Paid Out').length;
+      const badge = document.getElementById('admin-pending-badge');
+      if (pendingCount > 0) {
+        badge.textContent = pendingCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    // Populate Admin Rate Inputs
+    function syncAdminRateInputs() {
+      document.getElementById('admin-withdraw-rate').value = rates.withdrawRate;
+      document.getElementById('admin-sub-rate').value = rates.subscriptionRate;
+      document.getElementById('admin-fee-pct').value = rates.feePercent;
+      document.getElementById('admin-flat-fee').value = rates.flatFeeZar;
+    }
+
+    // Update Rates from Admin Panel
+    function updateRatesFromAdmin() {
+      const wRate = parseFloat(document.getElementById('admin-withdraw-rate').value);
+      const sRate = parseFloat(document.getElementById('admin-sub-rate').value);
+      const fPct = parseFloat(document.getElementById('admin-fee-pct').value);
+      const fFlat = parseFloat(document.getElementById('admin-flat-fee').value);
+
+      if (!isNaN(wRate) && wRate > 0) rates.withdrawRate = wRate;
+      if (!isNaN(sRate) && sRate > 0) rates.subscriptionRate = sRate;
+      if (!isNaN(fPct) && fPct >= 0) rates.feePercent = fPct;
+      if (!isNaN(fFlat) && fFlat >= 0) rates.flatFeeZar = fFlat;
+
+      saveRates();
+      updateCalculator();
+    }
+
+    // Render Agent Admin Dashboard
+    function renderAdminView() {
+      syncAdminRateInputs();
+
+      const pendingOrders = orders.filter(o => o.status !== 'Paid Out');
+      const completedOrders = orders.filter(o => o.status === 'Paid Out');
+
+      const pendingUsd = pendingOrders.reduce((sum, o) => sum + o.usdAmount, 0);
+      const payoutZar = pendingOrders
+        .filter(o => o.serviceType === 'withdraw')
+        .reduce((sum, o) => sum + o.finalZar, 0);
+
+      document.getElementById('metric-pending-usd').textContent = formatUSD(pendingUsd);
+      document.getElementById('metric-payout-zar').textContent = formatZAR(payoutZar);
+      document.getElementById('metric-completed-count').textContent = completedOrders.length;
+      document.getElementById('admin-total-orders').textContent = orders.length;
+
+      const tbody = document.getElementById('admin-order-tbody');
+      tbody.innerHTML = orders.map(order => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="py-3.5 px-5">
+            <div class="font-bold text-navy-900">${order.id}</div>
+            <div class="text-xs text-slate-600">${order.clientName}</div>
+            <div class="text-[11px] text-slate-400">${order.whatsapp} • ${order.createdAt}</div>
+          </td>
+          <td class="py-3.5 px-4">
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-md ${order.serviceType === 'withdraw' ? 'bg-navy-100 text-navy-800' : 'bg-purple-100 text-purple-800'}">
+              ${PLATFORM_LABELS[order.platform] || 'Withdrawal'}
+            </span>
+          </td>
+          <td class="py-3.5 px-4">
+            <div class="font-semibold text-navy-900">${formatUSD(order.usdAmount)}</div>
+            <div class="text-xs font-bold text-emerald-700">${formatZAR(order.finalZar)}</div>
+          </td>
+          <td class="py-3.5 px-4">
+            <div class="font-medium text-slate-800 text-xs">${order.country} — ${order.provider}</div>
+            <div class="text-[11px] text-slate-500">${order.reference}</div>
+          </td>
+          <td class="py-3.5 px-4">
+            ${getStatusBadge(order.status)}
+          </td>
+          <td class="py-3.5 px-5 text-right">
+            <div class="inline-flex items-center gap-1.5 justify-end flex-wrap">
+              ${order.status === 'Pending' ? `
+                <button onclick="changeOrderStatus('${order.id}', 'Verified')" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
+                  Verify
+                </button>
+              ` : ''}
+              ${order.status === 'Verified' ? `
+                <button onclick="changeOrderStatus('${order.id}', 'Paid Out')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+                  Mark Paid Out
+                </button>
+              ` : ''}
+              ${order.status === 'Paid Out' ? `
+                <button onclick="changeOrderStatus('${order.id}', 'Pending')" class="px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold transition">
+                  Reopen
+                </button>
+              ` : ''}
+              <button onclick="copyReceipt('${order.id}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
+                Copy Receipt
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      updatePendingBadge();
+    }
+
+    // Advance Order Status
+    function changeOrderStatus(orderId, newStatus) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.status = newStatus;
+      saveOrders();
+      renderClientTracker();
+      renderAdminView();
+      showToast(`Order ${orderId} updated to ${newStatus}`);
+    }
+
+    // Copy WhatsApp-Ready Receipt using document.execCommand('copy')
+    function copyReceipt(orderId) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+
+      const receipt = [
+        `✅ *Pesa Vault — Receipt*`,
+        `⚡ Payouts in Less Than 1 Hour`,
+        `Order ID: ${order.id}`,
+        `Client: ${order.clientName}`,
+        `Service: ${PLATFORM_LABELS[order.platform] || 'Withdrawal'}`,
+        `Amount: ${formatUSD(order.usdAmount)} @ Daily FNB Rate R${order.rateUsed.toFixed(2)}`,
+        `Service Fee (${rates.feePercent}%): ${formatZAR(order.feeZar)}`,
+        `Net Total: ${formatZAR(order.finalZar)}`,
+        `Destination: ${order.country} — ${order.provider} (${order.reference})`,
+        `Status: *${order.status}*`,
+        `Thank you for choosing Pesa Vault!`
+      ].join('\n');
+
+      const textarea = document.createElement('textarea');
+      textarea.value = receipt;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Receipt for ${order.id} copied to clipboard!`);
+      } catch (err) {
+        showToast('Could not copy receipt.');
+      return `Thanks for your message! Our agent will be glad to help you directly on WhatsApp:<br><a href="https://wa.me/27678701477?text=${encodeURIComponent('Hi Pesa Vault! I have a question: ' + query)}" target="_blank" class="inline-block mt-1.5 text-emerald-700 font-bold underline">Send this question on WhatsApp →</a>`;
+    }
+      document.body.removeChild(textarea);
+    }
+
+    // Reset Demo Data
+    function resetDemoData() {
+      rates = { ...DEFAULT_RATES };
+      orders = JSON.parse(JSON.stringify(DEFAULT_ORDERS));
+      saveRates();
+      saveOrders();
+      updateCalculator();
+      renderClientTracker();
+      renderAdminView();
+      showToast('Demo data and rates reset.');
+    }
+
+    // ==================== CHATBOT LOGIC ====================
+    function toggleChatbot() {
+      const win = document.getElementById('chatbot-window');
+      win.classList.toggle('hidden');
+    }
+
+    function appendChatBubble(text, sender) {
+      const box = document.getElementById('chatbot-messages');
+      const div = document.createElement('div');
+      if (sender === 'user') {
+        div.className = 'ml-auto max-w-[85%] bg-emerald-600 text-white rounded-2xl rounded-tr-sm px-3.5 py-2 shadow-sm';
+        div.textContent = text;
+      } else {
+        div.className = 'mr-auto max-w-[90%] bg-white border border-slate-200 text-slate-700 rounded-2xl rounded-tl-sm px-3.5 py-2.5 shadow-sm';
+        div.innerHTML = text;
+      }
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function getBotReply(query) {
+      const q = query.toLowerCase();
+      if (q.includes('rate') || q.includes('fee') || q.includes('charge') || q.includes('cost') || q.includes('%')) {
+        return `Today's daily FNB rate is <strong>R${rates.withdrawRate.toFixed(2)} / $1</strong> and our flat service fee is <strong>${rates.feePercent}%</strong>. Use the live calculator on the page to get your exact payout!`;
+      }
+      if (q.includes('fast') || q.includes('time') || q.includes('long') || q.includes('hour') || q.includes('payout')) {
+        return `Payouts are processed in <strong>less than 1 hour</strong> after your PayPal, Payoneer, or Wise transfer is verified on WhatsApp.`;
+      }
+      if (q.includes('countr') || q.includes('zimbabwe') || q.includes('nigeria') || q.includes('africa') || q.includes('kenya') || q.includes('ghana') || q.includes('botswana') || q.includes('zambia')) {
+        return `We send across Africa: <strong>South Africa, Zimbabwe, Nigeria, Kenya, Botswana, Ghana, Zambia</strong>, and more via Bank EFT, EcoCash, Mukuru, M-Pesa, and Mobile Money.`;
+      }
+      if (q.includes('send') || q.includes('paypal') || q.includes('payoneer') || q.includes('wise') || q.includes('email') || q.includes('address')) {
+        return `For security, we don't post our transfer emails publicly. Submit the form above and tap <strong>Send on WhatsApp</strong>—we'll reply with the exact email to send to.<br><a href="https://wa.me/27678701477" target="_blank" class="inline-block mt-1.5 text-emerald-700 font-bold underline">Chat on WhatsApp (+27 67 870 1477) →</a>`;
+      }
+      return `Thanks for your message! Our agent will be glad to help you directly on WhatsApp:<br><a href="https://wa.me/27678701477?text=${encodeURIComponent('Hi PayBridge Africa! I have a question: ' + query)}" target="_blank" class="inline-block mt-1.5 text-emerald-700 font-bold underline">Send this question on WhatsApp →</a>`;
+    }
+
+    function sendBotQuick(text) {
+      appendChatBubble(text, 'user');
+      setTimeout(() => appendChatBubble(getBotReply(text), 'bot'), 250);
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatbot-input');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      appendChatBubble(text, 'user');
+      setTimeout(() => appendChatBubble(getBotReply(text), 'bot'), 250);
+    }
+
+    // Initialize App on Load
+    window.onload = function () {
+      updatePayoutMethods();
+      updateCalculator();
+      renderClientTracker();
+      renderAdminView();
+    };
+  </script>
+</body>
+</html>
